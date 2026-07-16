@@ -315,7 +315,7 @@
 
     .project-screenshot {
       width: 100%;
-      height: 100%;
+      height: 500px;
       object-fit: cover;
       border-radius: 20px;
       transition: all 0.5s ease;
@@ -353,6 +353,64 @@
       .project h3 { font-size: 1.5rem; }
       .project-screenshot { height: 400px; }
       .social-links { flex-direction: column; gap: 15px; }
+    }
+
+    /* Image Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      padding-top: 50px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.95);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 0 50px rgba(0, 245, 255, 0.5);
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: #fff;
+      font-size: 50px;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+      z-index: 10000;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #00f5ff;
+      text-decoration: none;
+    }
+
+    .project-screenshot {
+      cursor: zoom-in;
     }
   </style>
 </head>
@@ -408,7 +466,7 @@
         <img src="alamir/img (1).jpg" class="project-screenshot">
         <img src="alamir/img (2).jpg" class="project-screenshot">
         <img src="alamir/img (3).jpg" class="project-screenshot">
- 
+
       </div>
     </div>
 
@@ -433,7 +491,43 @@
     <p>&copy; 2025 Yossef Ahmed Abd El Raheem. All Rights Reserved.</p>
   </footer>
 
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
   <script>
+    // Image Modal Functionality
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close');
+    const screenshots = document.querySelectorAll('.project-screenshot');
+
+    screenshots.forEach(img => {
+      img.addEventListener('click', function() {
+        modal.style.display = 'block';
+        modalImg.src = this.src;
+      });
+    });
+
+    closeBtn.addEventListener('click', function() {
+      modal.style.display = 'none';
+    });
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        modal.style.display = 'none';
+      }
+    });
+
     // Particle system
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
