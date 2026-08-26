@@ -1,7 +1,8 @@
 /**
  * Portfolio Main Script
  * Handles dynamic project rendering, 3D phone mockups, image carousels,
- * category filtering, particle background, and full-screen lightbox modal.
+ * category filtering, tech stack rendering, particle background,
+ * and full-screen lightbox modal.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,8 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectSlideIndices = {};
 
   // DOM Elements
-  const projectsContainer = document.getElementById('projectsContainer');
+  const productionContainer = document.getElementById('productionContainer');
+  const sideContainer = document.getElementById('sideContainer');
   const filterTabsContainer = document.getElementById('filterTabs');
+  const skillsGrid = document.getElementById('skillsGrid');
   const navbar = document.getElementById('navbar');
 
   // Lightbox Modal Elements
@@ -27,108 +30,175 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentActivePhotoIndex = 0;
 
   // --------------------------------------------------------------------------
-  // 1. DYNAMIC PROJECTS RENDERER
+  // 1. PROJECT CARD BUILDER (shared utility)
   // --------------------------------------------------------------------------
-  function renderProjects(filter = 'all') {
-    if (!projectsContainer) return;
-    projectsContainer.innerHTML = '';
+  function buildProjectCard(project, isProduction = false) {
+    if (projectSlideIndices[project.id] === undefined) {
+      projectSlideIndices[project.id] = 0;
+    }
 
-    const filteredProjects = filter === 'all' 
-      ? projectsData 
-      : projectsData.filter(p => p.category === filter);
+    const currentIndex = projectSlideIndices[project.id];
+    const initialScreenshot = project.screenshots[currentIndex] || project.screenshots[0];
+    const hasMultipleScreenshots = project.screenshots.length > 1;
 
-    if (filteredProjects.length === 0) {
-      projectsContainer.innerHTML = `
-        <div style="text-align: center; padding: 60px; color: var(--text-muted);">
+    const productionBadge = isProduction
+      ? `<div class="prod-badge">
+           <span class="prod-badge-dot"></span>
+           ${project.client ? project.client : 'Production App'}
+         </div>`
+      : '';
+
+    const mockupHTML = `
+      <div class="project-mockup-wrapper">
+        <div class="phone-mockup ${isProduction ? 'phone-mockup--production' : ''}">
+          <!-- Status Bar -->
+          <div class="phone-status-bar">
+            <span>9:41</span>
+            <span>5G ⚡</span>
+          </div>
+          <!-- Dynamic Island / Notch -->
+          <div class="phone-notch"></div>
+
+          <!-- Screen Viewport -->
+          <div class="phone-screen" onclick="openLightbox('${project.id}', ${currentIndex})">
+            <img
+              id="phone-img-${project.id}"
+              src="${initialScreenshot.src}"
+              alt="${initialScreenshot.alt}"
+              class="phone-screen-img"
+            />
+          </div>
+
+          <!-- Home Bar Indicator -->
+          <div class="phone-home-bar"></div>
+
+          <!-- Carousel Nav Controls -->
+          ${hasMultipleScreenshots ? `
+            <button class="phone-nav-btn prev" onclick="navigatePhoneSlide('${project.id}', -1, event)">‹</button>
+            <button class="phone-nav-btn next" onclick="navigatePhoneSlide('${project.id}', 1, event)">›</button>
+            <div class="screen-counter-badge" id="phone-counter-${project.id}">
+              Screen ${currentIndex + 1} of ${project.screenshots.length}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+
+    const tagsHTML = project.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('');
+
+    return `
+      <article class="project-card ${isProduction ? 'project-card--production' : 'project-card--side'}" data-category="${project.category}">
+        ${mockupHTML}
+        <div class="project-info">
+          ${productionBadge}
+          <span class="project-category-tag">${project.categoryLabel}</span>
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-description">${project.description}</p>
+          <div class="tech-stack-list">
+            ${tagsHTML}
+          </div>
+          <div class="project-actions">
+            ${project.github ? `
+              <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                Source Code
+              </a>
+            ` : ''}
+            <button onclick="openLightbox('${project.id}', 0)" class="btn btn-outline btn-sm">
+              View All Screens (${project.screenshots.length})
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. RENDER PRODUCTION PROJECTS
+  // --------------------------------------------------------------------------
+  function renderProductionProjects() {
+    if (!productionContainer) return;
+    const production = projectsData.filter(p => p.type === 'production');
+    productionContainer.innerHTML = production.map(p => buildProjectCard(p, true)).join('');
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. RENDER SIDE PROJECTS (with filter support)
+  // --------------------------------------------------------------------------
+  function renderSideProjects(filter = 'all') {
+    if (!sideContainer) return;
+
+    const sideProjects = projectsData.filter(p => p.type === 'side');
+    const filtered = filter === 'all'
+      ? sideProjects
+      : sideProjects.filter(p => p.category === filter);
+
+    if (filtered.length === 0) {
+      sideContainer.innerHTML = `
+        <div style="text-align: center; padding: 60px; color: var(--text-muted); grid-column: 1/-1;">
           <p>No projects found in this category.</p>
         </div>
       `;
       return;
     }
 
-    filteredProjects.forEach(project => {
-      // Initialize active slide index for this project
-      if (projectSlideIndices[project.id] === undefined) {
-        projectSlideIndices[project.id] = 0;
-      }
+    sideContainer.innerHTML = filtered.map(p => buildProjectCard(p, false)).join('');
+  }
 
-      const currentIndex = projectSlideIndices[project.id];
-      const initialScreenshot = project.screenshots[currentIndex] || project.screenshots[0];
-      const hasMultipleScreenshots = project.screenshots.length > 1;
+  // --------------------------------------------------------------------------
+  // 4. CATEGORY FILTER TABS
+  // --------------------------------------------------------------------------
+  if (filterTabsContainer) {
+    filterTabsContainer.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
 
-      // Build Phone Mockup Container
-      const mockupHTML = `
-        <div class="project-mockup-wrapper">
-          <div class="phone-mockup">
-            <!-- Status Bar -->
-            <div class="phone-status-bar">
-              <span>9:41</span>
-              <span>5G ⚡</span>
-            </div>
-            <!-- Dynamic Island / Notch -->
-            <div class="phone-notch"></div>
-            
-            <!-- Screen Viewport -->
-            <div class="phone-screen" onclick="openLightbox('${project.id}', ${currentIndex})">
-              <img 
-                id="phone-img-${project.id}" 
-                src="${initialScreenshot.src}" 
-                alt="${initialScreenshot.alt}" 
-                class="phone-screen-img"
-              />
-            </div>
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
 
-            <!-- Home Bar Indicator -->
-            <div class="phone-home-bar"></div>
-
-            <!-- Carousel Nav Controls -->
-            ${hasMultipleScreenshots ? `
-              <button class="phone-nav-btn prev" onclick="navigatePhoneSlide('${project.id}', -1, event)">‹</button>
-              <button class="phone-nav-btn next" onclick="navigatePhoneSlide('${project.id}', 1, event)">›</button>
-              <div class="screen-counter-badge" id="phone-counter-${project.id}">
-                Screen ${currentIndex + 1} of ${project.screenshots.length}
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
-
-      // Build Tech Stack Tags
-      const tagsHTML = project.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('');
-
-      // Build Card Content
-      const cardHTML = `
-        <article class="project-card" data-category="${project.category}">
-          ${mockupHTML}
-          <div class="project-info">
-            <span class="project-category-tag">${project.categoryLabel}</span>
-            <h3 class="project-title">${project.title}</h3>
-            <p class="project-description">${project.description}</p>
-            <div class="tech-stack-list">
-              ${tagsHTML}
-            </div>
-            <div class="project-actions">
-              ${project.github ? `
-                <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                  </svg>
-                  Source Code
-                </a>
-              ` : ''}
-              <button onclick="openLightbox('${project.id}', 0)" class="btn btn-outline btn-sm">
-                View All Screens (${project.screenshots.length})
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-
-      projectsContainer.insertAdjacentHTML('beforeend', cardHTML);
+      const filterCategory = e.target.getAttribute('data-filter');
+      renderSideProjects(filterCategory);
     });
   }
 
-  // Global function for phone mockup slide navigation
+  // --------------------------------------------------------------------------
+  // 5. RENDER TECH STACK
+  // --------------------------------------------------------------------------
+  function renderTechStack() {
+    if (!skillsGrid || typeof techStack === 'undefined') return;
+
+    skillsGrid.innerHTML = techStack.map(skill => `
+      <div class="skill-card">
+        <div class="skill-icon">${skill.icon}</div>
+        <div class="skill-info">
+          <div class="skill-name-row">
+            <span class="skill-name">${skill.name}</span>
+            <span class="skill-category-badge">${skill.category}</span>
+          </div>
+          <div class="skill-bar-track">
+            <div
+              class="skill-bar-fill"
+              style="--skill-color: ${skill.color}; --skill-level: ${skill.level}%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Animate bars in after a small delay (so transition fires)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.classList.add('animate');
+        });
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. GLOBAL: PHONE CAROUSEL NAVIGATION
+  // --------------------------------------------------------------------------
   window.navigatePhoneSlide = function(projectId, direction, event) {
     if (event) event.stopPropagation();
 
@@ -158,22 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // --------------------------------------------------------------------------
-  // 2. CATEGORY FILTER TABS
-  // --------------------------------------------------------------------------
-  if (filterTabsContainer) {
-    filterTabsContainer.addEventListener('click', (e) => {
-      if (!e.target.classList.contains('filter-btn')) return;
-
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      e.target.classList.add('active');
-
-      const filterCategory = e.target.getAttribute('data-filter');
-      renderProjects(filterCategory);
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 3. LIGHTBOX MODAL SHOWCASE
+  // 7. LIGHTBOX MODAL SHOWCASE
   // --------------------------------------------------------------------------
   window.openLightbox = function(projectId, photoIndex = 0) {
     const project = projectsData.find(p => p.id === projectId);
@@ -251,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // 4. NAVBAR SCROLL EFFECT
+  // 8. NAVBAR SCROLL EFFECT
   // --------------------------------------------------------------------------
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
@@ -262,7 +317,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
-  // 5. PARTICLE CANVAS ANIMATION
+  // 9. SCROLL-REVEAL ANIMATIONS (Intersection Observer)
+  // --------------------------------------------------------------------------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  // Observe sections after render
+  function observeRevealTargets() {
+    document.querySelectorAll('.project-card, .skill-card, .section-header').forEach(el => {
+      el.classList.add('reveal-on-scroll');
+      revealObserver.observe(el);
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 10. PARTICLE CANVAS ANIMATION
   // --------------------------------------------------------------------------
   const canvas = document.getElementById('particles');
   if (canvas) {
@@ -340,6 +415,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initial render
-  renderProjects('all');
+  // --------------------------------------------------------------------------
+  // INIT — render everything
+  // --------------------------------------------------------------------------
+  renderProductionProjects();
+  renderSideProjects('all');
+  renderTechStack();
+  observeRevealTargets();
 });
