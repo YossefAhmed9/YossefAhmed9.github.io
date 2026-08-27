@@ -48,6 +48,18 @@ document.addEventListener('DOMContentLoaded', () => {
          </div>`
       : '';
 
+    const versionPill = project.version
+      ? project.version === 'redesign'
+        ? `<div class="version-pill version-pill--redesign">
+             <span class="version-pill-dot"></span>
+             Redesigned Version
+           </div>`
+        : `<div class="version-pill version-pill--original">
+             <span class="version-pill-dot"></span>
+             Original Version
+           </div>`
+      : '';
+
     const mockupHTML = `
       <div class="project-mockup-wrapper">
         <div class="phone-mockup ${isProduction ? 'phone-mockup--production' : ''}">
@@ -76,9 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
           ${hasMultipleScreenshots ? `
             <button class="phone-nav-btn prev" onclick="navigatePhoneSlide('${project.id}', -1, event)">‹</button>
             <button class="phone-nav-btn next" onclick="navigatePhoneSlide('${project.id}', 1, event)">›</button>
-            <div class="screen-counter-badge" id="phone-counter-${project.id}">
-              Screen ${currentIndex + 1} of ${project.screenshots.length}
-            </div>
           ` : ''}
         </div>
       </div>
@@ -86,11 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tagsHTML = project.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('');
 
+    const hasDetails = project.details &&
+      (project.details.overview || project.details.architecture || project.details.flow);
+
     return `
       <article class="project-card ${isProduction ? 'project-card--production' : 'project-card--side'}" data-category="${project.category}">
         ${mockupHTML}
         <div class="project-info">
           ${productionBadge}
+          ${versionPill}
           <span class="project-category-tag">${project.categoryLabel}</span>
           <h3 class="project-title">${project.title}</h3>
           <p class="project-description">${project.description}</p>
@@ -109,6 +122,16 @@ document.addEventListener('DOMContentLoaded', () => {
             <button onclick="openLightbox('${project.id}', 0)" class="btn btn-outline btn-sm">
               View All Screens (${project.screenshots.length})
             </button>
+            ${hasDetails ? `
+              <button onclick="openProjectDrawer('${project.id}')" class="btn btn-deep-dive btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="M2 17l10 5 10-5"/>
+                  <path d="M2 12l10 5 10-5"/>
+                </svg>
+                Deep Dive
+              </button>
+            ` : ''}
           </div>
         </div>
       </article>
@@ -250,14 +273,23 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxImg.src = screenshot.src;
     lightboxImg.alt = screenshot.alt;
     lightboxTitle.textContent = currentActiveProject.title;
-    lightboxCaption.textContent = `Screen ${currentActivePhotoIndex + 1} of ${currentActiveProject.screenshots.length}: ${screenshot.alt}`;
+    lightboxCaption.textContent = screenshot.alt;
 
-    // Build Thumbnails
-    lightboxThumbnails.innerHTML = currentActiveProject.screenshots.map((s, idx) => `
-      <div class="thumb-item ${idx === currentActivePhotoIndex ? 'active' : ''}" onclick="switchLightboxThumb(${idx})">
-        <img src="${s.src}" alt="${s.alt}">
-      </div>
-    `).join('');
+    // Build Thumbnails — inject group separators when label changes (e.g. New → Old)
+    let lastLabel = null;
+    const thumbsHTML = currentActiveProject.screenshots.map((s, idx) => {
+      let separator = '';
+      if (s.label && s.label !== lastLabel) {
+        separator = `<div class="thumb-group-label thumb-group-label--${s.label.toLowerCase()}">${s.label === 'New' ? '✦ Redesign' : '◈ Original'}</div>`;
+        lastLabel = s.label;
+      }
+      return separator + `
+        <div class="thumb-item ${idx === currentActivePhotoIndex ? 'active' : ''}" onclick="switchLightboxThumb(${idx})">
+          <img src="${s.src}" alt="${s.alt}">
+          ${s.label ? `<span class="thumb-label thumb-label--${s.label.toLowerCase()}">${s.label}</span>` : ''}
+        </div>`;
+    }).join('');
+    lightboxThumbnails.innerHTML = thumbsHTML;
   }
 
   window.switchLightboxThumb = function(index) {
@@ -414,6 +446,81 @@ document.addEventListener('DOMContentLoaded', () => {
       height = canvas.height = window.innerHeight;
     });
   }
+
+  // --------------------------------------------------------------------------
+  // 11. PROJECT DEEP DIVE DRAWER
+  // --------------------------------------------------------------------------
+  const drawerOverlay  = document.getElementById('projectDrawerOverlay');
+  const drawerPanel    = document.getElementById('projectDrawer');
+  const drawerClose    = document.getElementById('drawerClose');
+  const drawerTitle    = document.getElementById('drawerTitle');
+  const drawerCategory = document.getElementById('drawerCategory');
+  const drawerTabs     = document.querySelectorAll('.drawer-tab');
+  const drawerPanels   = document.querySelectorAll('.drawer-panel');
+
+  window.openProjectDrawer = function(projectId) {
+    const project = projectsData.find(p => p.id === projectId);
+    if (!project || !project.details) return;
+
+    // Populate header
+    drawerTitle.textContent    = project.title;
+    drawerCategory.textContent = project.categoryLabel;
+
+    // Populate tab panels
+    document.getElementById('drawerOverview').innerHTML      = formatDrawerText(project.details.overview, 'No overview added yet.');
+    document.getElementById('drawerArchitecture').innerHTML  = formatDrawerText(project.details.architecture, 'Architecture details coming soon.');
+    document.getElementById('drawerFlow').innerHTML          = formatDrawerText(project.details.flow, 'App flow description coming soon.');
+
+    // Activate first tab
+    drawerTabs.forEach(t => t.classList.remove('active'));
+    drawerPanels.forEach(p => p.classList.remove('active'));
+    drawerTabs[0] && drawerTabs[0].classList.add('active');
+    drawerPanels[0] && drawerPanels[0].classList.add('active');
+
+    drawerOverlay.classList.add('active');
+    drawerPanel.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function formatDrawerText(text, fallback) {
+    if (!text || text.trim() === '') {
+      return `<p class="drawer-empty">${fallback}</p>`;
+    }
+    // Convert newlines to paragraphs, preserve line breaks
+    return text
+      .split(/\n\s*\n/)
+      .map(para => `<p>${para.replace(/\n/g, '<br>')}</p>`)
+      .join('');
+  }
+
+  function closeProjectDrawer() {
+    drawerOverlay.classList.remove('active');
+    drawerPanel.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  if (drawerClose)   drawerClose.addEventListener('click', closeProjectDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', (e) => {
+    if (e.target === drawerOverlay) closeProjectDrawer();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawerOverlay && drawerOverlay.classList.contains('active')) {
+      closeProjectDrawer();
+    }
+  });
+
+  // Drawer tab switching
+  drawerTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+      drawerTabs.forEach(t => t.classList.remove('active'));
+      drawerPanels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const targetPanel = document.getElementById(target);
+      if (targetPanel) targetPanel.classList.add('active');
+    });
+  });
 
   // --------------------------------------------------------------------------
   // INIT — render everything

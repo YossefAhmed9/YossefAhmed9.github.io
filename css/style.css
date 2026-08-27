@@ -1085,11 +1085,16 @@ a {
 .lightbox-thumbnails {
   padding: 16px 24px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  overflow-x: auto;
+  align-items: flex-start;
+  gap: 10px 8px;
+  overflow-y: auto;
+  max-height: 200px;
   background: rgba(0, 0, 0, 0.5);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
 }
 
 .thumb-item {
@@ -1341,4 +1346,455 @@ footer {
   }
   .lightbox-nav-btn.prev { left: 10px; }
   .lightbox-nav-btn.next { right: 10px; }
+}
+
+/* ==========================================================================
+   PROJECT STATS BADGES (Downloads + MAU)
+   ========================================================================== */
+.project-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  margin: 12px 0 4px;
+  background: rgba(0, 245, 160, 0.06);
+  border: 1px solid rgba(0, 245, 160, 0.18);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-stats-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,245,160,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.project-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  letter-spacing: 0.02em;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.project-stat-note {
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--accent-green);
+  opacity: 0.75;
+  font-style: italic;
+  padding-top: 2px;
+}
+
+/* ==========================================================================
+   VERSION PILL (Redesigned / Original)
+   ========================================================================== */
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  border-radius: 50px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.version-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Redesigned — cyan accent */
+.version-pill--redesign {
+  background: rgba(0, 245, 160, 0.1);
+  border: 1px solid rgba(0, 245, 160, 0.3);
+  color: var(--accent-green);
+}
+
+.version-pill--redesign .version-pill-dot {
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green);
+  animation: pill-dot-pulse 2.2s ease-in-out infinite;
+}
+
+/* Original — muted slate */
+.version-pill--original {
+  background: rgba(100, 116, 139, 0.12);
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  color: var(--text-muted);
+}
+
+.version-pill--original .version-pill-dot {
+  background: var(--text-muted);
+}
+
+@keyframes pill-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ==========================================================================
+   THUMBNAIL LABELS (New / Old — lightbox)
+   ========================================================================== */
+.thumb-item {
+  position: relative;
+}
+
+.thumb-label {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.thumb-label--new {
+  background: rgba(0, 245, 160, 0.85);
+  color: #07070d;
+}
+
+.thumb-label--old {
+  background: rgba(148, 163, 184, 0.7);
+  color: #07070d;
+}
+
+/* Lightbox thumbnail group separators (New / Old) */
+.thumb-group-label {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.thumb-group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  opacity: 0.25;
+}
+
+.thumb-group-label--new {
+  color: var(--accent-green);
+}
+
+.thumb-group-label--new::after {
+  background: var(--accent-green);
+}
+
+.thumb-group-label--old {
+  color: var(--text-muted);
+}
+
+.thumb-group-label--old::after {
+  background: var(--text-muted);
+}
+
+/* ==========================================================================
+   HERO STATS — Downloads + MAU highlight
+   ========================================================================== */
+.hero-stats {
+  grid-template-columns: repeat(5, 1fr) !important;
+}
+
+.hero-stat--highlight .stat-value {
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-stat--highlight .stat-label {
+  color: rgba(0, 245, 160, 0.7);
+}
+
+.hero-growth-note {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: rgba(0, 245, 160, 0.65);
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   DEEP DIVE BUTTON
+   ========================================================================== */
+.btn-deep-dive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, rgba(157,78,221,0.2), rgba(58,134,255,0.15));
+  border: 1px solid rgba(157,78,221,0.4);
+  border-radius: var(--radius-sm);
+  color: #c084fc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-deep-dive:hover {
+  background: linear-gradient(135deg, rgba(157,78,221,0.35), rgba(58,134,255,0.25));
+  border-color: rgba(157,78,221,0.7);
+  color: #e9d5ff;
+  box-shadow: 0 0 14px rgba(157,78,221,0.3);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   PROJECT DEEP DIVE DRAWER
+   ========================================================================== */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 1050;
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+.drawer-overlay.active {
+  background: rgba(0, 0, 0, 0.6);
+  pointer-events: all;
+  backdrop-filter: blur(4px);
+}
+
+.project-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(560px, 95vw);
+  background: linear-gradient(180deg, #0d0e1f 0%, #0a0b18 100%);
+  border-left: 1px solid rgba(157,78,221,0.2);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.project-drawer.active {
+  transform: translateX(0);
+}
+
+/* Drawer Header */
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px 28px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.drawer-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-purple);
+  opacity: 0.8;
+}
+
+.drawer-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.drawer-close {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.drawer-close:hover {
+  background: rgba(255, 0, 127, 0.15);
+  border-color: rgba(255, 0, 127, 0.4);
+  color: var(--text-primary);
+}
+
+/* Drawer Tabs */
+.drawer-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 14px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.drawer-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  letter-spacing: 0.03em;
+}
+
+.drawer-tab:hover {
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.04);
+}
+
+.drawer-tab.active {
+  background: rgba(157,78,221,0.15);
+  border-color: rgba(157,78,221,0.35);
+  color: #c084fc;
+}
+
+.drawer-tab svg {
+  opacity: 0.7;
+}
+
+.drawer-tab.active svg {
+  opacity: 1;
+}
+
+/* Drawer Content */
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(157,78,221,0.3) transparent;
+}
+
+.drawer-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.drawer-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.drawer-content::-webkit-scrollbar-thumb {
+  background: rgba(157,78,221,0.3);
+  border-radius: 2px;
+}
+
+.drawer-panel {
+  display: none;
+  animation: drawerFadeIn 0.25s ease;
+}
+
+.drawer-panel.active {
+  display: block;
+}
+
+@keyframes drawerFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.drawer-panel p {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+.drawer-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.drawer-empty {
+  color: var(--text-muted) !important;
+  font-style: italic;
+  font-size: 0.88rem !important;
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* Responsive drawer */
+@media (max-width: 600px) {
+  .project-drawer {
+    width: 100vw;
+    border-left: none;
+    border-top: 1px solid rgba(157,78,221,0.2);
+    top: auto;
+    bottom: 0;
+    height: 85vh;
+    transform: translateY(100%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .project-drawer.active {
+    transform: translateY(0);
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
 }
