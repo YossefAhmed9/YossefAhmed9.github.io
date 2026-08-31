@@ -222,6 +222,64 @@
       <div class="skills-grid" id="skillsGrid">
         <!-- Rendered dynamically by js/main.js -->
       </div>
+
+      <!-- ── PACKAGES SUBSECTION ─────────────────────────────────────── -->
+      <div class="packages-section" id="packages">
+        <div class="packages-header">
+          <div>
+            <h3 class="packages-title">
+              📦 Flutter <span class="gradient">Packages</span>
+            </h3>
+            <p class="packages-subtitle">
+              Every pub.dev package I've shipped with — searchable by name or project.
+            </p>
+          </div>
+          <div class="packages-count-badge" id="packagesCountBadge">
+            <span id="packagesCount">0</span> packages
+          </div>
+        </div>
+
+        <!-- Search + Filter Row -->
+        <div class="packages-controls">
+          <div class="packages-search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="text"
+              id="packagesSearch"
+              class="packages-search"
+              placeholder="Search packages or projects… e.g. dio, Yunova, firebase"
+              autocomplete="off"
+            >
+            <button class="search-clear" id="packagesSearchClear" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="packages-filter-tabs" id="packagesFilterTabs">
+            <button class="pkg-filter-btn active" data-pkg-filter="all">All</button>
+            <button class="pkg-filter-btn" data-pkg-filter="state">State</button>
+            <button class="pkg-filter-btn" data-pkg-filter="networking">Networking</button>
+            <button class="pkg-filter-btn" data-pkg-filter="firebase">Firebase</button>
+            <button class="pkg-filter-btn" data-pkg-filter="storage">Storage</button>
+            <button class="pkg-filter-btn" data-pkg-filter="security">Security</button>
+            <button class="pkg-filter-btn" data-pkg-filter="media">Media</button>
+            <button class="pkg-filter-btn" data-pkg-filter="ui">UI</button>
+            <button class="pkg-filter-btn" data-pkg-filter="utils">Utils</button>
+          </div>
+        </div>
+
+        <!-- Package Cards Grid -->
+        <div class="packages-grid" id="packagesGrid">
+          <!-- Rendered dynamically by js/main.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="packages-empty" id="packagesEmpty" style="display:none;">
+          <div class="packages-empty-icon">🔍</div>
+          <p>No packages found matching <strong id="packagesEmptyTerm"></strong></p>
+          <p class="packages-empty-hint">Try a package name, category, or project name.</p>
+        </div>
+      </div>
     </div>
   </section>
 

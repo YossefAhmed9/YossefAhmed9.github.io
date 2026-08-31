@@ -7,40 +7,6 @@
 const projectsData = [
   // ── PRODUCTION APPS ─────────────────────────────────────────────────────────
   {
-    id: "el-amal",
-    title: "El-Amal Medical App",
-    type: "production",
-    category: "medical",
-    categoryLabel: "Healthcare & Booking",
-    client: "El-Amal Medical Center",
-    description: "A comprehensive medical booking & healthcare platform built for doctors and patients. Features over 20 custom app screens including doctor search, ratings, schedule management, and instant booking.",
-    github: "https://github.com/YossefAhmed9/El-Amal-Center",
-    demo: "",
-    tags: ["Flutter", "Dart", "REST API", "State Management", "Medical UI", "Clean Architecture"],
-    featured: true,
-    details: {
-      overview: "Markaz El-Amal (صيدلية الأمل) is a Flutter-based mobile application for a medical center and pharmacy, providing medicine browsing, category-based search, doctor discovery and booking, pharmacist chat, delivery tracking, and user profile management. Built for Android, iOS, Web, Windows, macOS, and Linux.\n\nTech stack: Flutter BLoC (Cubit) for state management, Dio for networking against a custom REST API (markaz-el-amal.onrender.com), GetIt as a service locator for dependency injection, and Firebase Core for backend integration. JWT tokens are decoded client-side via jwt_decoder. UI uses flutter_svg, font_awesome_flutter, and smooth_page_indicator. Arabic (AR) is the default locale.",
-      architecture: "The project is structured into two primary layers:\n\nCore Layer — Centralized shared logic:\n  - API: DioHelper wraps Dio (base URL, Content-Type, Authorization headers), APIConstants holds all endpoint strings.\n  - BLoC: Global Cubits provided at root level — AuthCubit (auth state + navigation), HomeCubit (bottom nav state), OnBoardingCubit (onboarding progress), plus CategoryCubit, BookCubit, ProfileCubit, ChatCubit, PaymentCubit.\n  - Utils: AppConstant (colors + asset paths), Styles (responsive font scaling clamped 80–120% of base size using SizeConfig breakpoints), AppRouter (route generation), DependencyInjection (GetIt registration).\n  - Widgets: Reusable UI components scoped by feature — LoginForm, PasswordFormField, RegisterForm, SearchBar, DoctorCard, DoctorsListView, CategoriesListView.\n\nFeatures Layer — Self-contained modules: authentication_view, register_view, onBoarding_view, home_layout (home_page, category_view, profile_view), chat, payment, and success screens.",
-      flow: "1. App Start: main() calls WidgetsFlutterBinding.ensureInitialized(), DioHelper.init() sets up networking, ServicesLocator.init() registers all GetIt dependencies. MultiBlocProvider injects all Cubits. App launches into the OnBoarding screen.\n\n2. Onboarding: A page-view slides through app benefits — Medicines, Delivery, Pharmacist Chat. User taps 'لنبدأ بإنشاء حساب' (Let's create an account) to proceed.\n\n3. Authentication: LoginForm collects credentials, submitted to the REST API via DioHelper. AuthCubit emits success state and navigates to HomeLayout. Registration via RegisterForm follows the same pattern.\n\n4. Main Navigation (HomeLayout): Controlled by HomeCubit, which maps navBarIndex to one of 4 screens:\n   - Home: Search bar, browsable categories, doctor listings.\n   - Categories: Full category browser for pharmacy products.\n   - Medicine (Pills): Medication list with details.\n   - Profile: User account and settings.\n\n5. Error Handling: API failures are caught via a custom Exception class, parsed into a standardized ErrorModel from the backend JSON response, and surfaced via Cubit error states (LoadingState → ErrorState)."
-    },
-    screenshots: [
-      { src: "markaz elamal/elamal-screenshot (1).jpg", alt: "El-Amal Home & Categories" },
-      { src: "markaz elamal/elamal-screenshot (2).jpg", alt: "Doctor Profiles & Ratings" },
-      { src: "markaz elamal/elamal-screenshot (3).jpg", alt: "Appointment Booking View" },
-      { src: "markaz elamal/elamal-screenshot (4).jpg", alt: "Medical Departments Search" },
-      { src: "markaz elamal/elamal-screenshot (5).jpg", alt: "Doctor Availability Calendar" },
-      { src: "markaz elamal/elamal-screenshot (6).jpg", alt: "Patient Medical Records" },
-      { src: "markaz elamal/elamal-screenshot (7).jpg", alt: "Booking Confirmation & Status" },
-      { src: "markaz elamal/elamal-screenshot (8).jpg", alt: "Patient Reviews & Feedback" },
-      { src: "markaz elamal/elamal-screenshot (9).jpg", alt: "User Profile & Medical Info" },
-      { src: "markaz elamal/elamal-screenshot (10).jpg", alt: "Doctor Search & Filters" },
-      { src: "markaz elamal/elamal-screenshot (11).jpg", alt: "Notifications & Alerts" },
-      { src: "markaz elamal/elamal-screenshot (12).jpg", alt: "Prescription View" },
-      { src: "markaz elamal/elamal-screenshot (13).jpg", alt: "App Settings & Theme" },
-      { src: "markaz elamal/elamal-screenshot (14).jpg", alt: "Onboarding Experience" }
-    ]
-  },
-  {
     id: "al-amir-new",
     title: "Al Amir Academy",
     type: "production",
@@ -177,23 +143,22 @@ const projectsData = [
       { src: "daleel/Screenshot_٢٠٢٦٠٨٢٦-١٦٤٣٢٧_Video Player.jpg", alt: "Daleel Dark Mode View" }
     ]
   },
-
-  // ── SIDE PROJECTS & LEARNING ─────────────────────────────────────────────────
   {
     id: "yunova",
-    title: "Yunova Medical Admin",
-    type: "side",
+    title: "Yunova",
+    type: "production",
     category: "medical",
-    categoryLabel: "Healthcare & Admin",
-    description: "A comprehensive clinic management dashboard built for medical administrators. Features real-time prescription tracking, doctor management, delivery order analytics, revenue reports, and multi-role access — all powered by Flutter with clean BLoC architecture and Firebase Firestore.",
+    categoryLabel: "SaaS · Healthcare Platform",
+    client: "Yunova",
+    description: "A full-scale SaaS healthcare platform connecting doctors and pharmacies through three dedicated Flutter applications — a Doctor App, a Pharmacy App, and an Admin Dashboard — all sharing a single Firebase backend. Built to serve as the backbone for the first year of operations, with a migration roadmap toward a custom RESTful API capable of handling hundreds of thousands of users.",
     github: "",
     demo: "",
-    tags: ["Flutter", "Firebase Firestore", "BLoC Pattern", "Admin Dashboard", "Medical", "Analytics"],
-    featured: false,
+    tags: ["Flutter", "SaaS", "Firebase Firestore", "Firebase Auth", "BLoC Pattern", "Admin Dashboard", "Doctor App", "Pharmacy App", "Multi-App Architecture", "REST API Roadmap"],
+    featured: true,
     details: {
-      overview: "",
-      architecture: "",
-      flow: ""
+      overview: "Yunova is a SaaS platform designed to bridge the gap between doctors and pharmacies. The ecosystem is made up of three interconnected Flutter applications, each tailored to a specific role:\n\n1. Doctor App — Enables doctors to manage patient prescriptions digitally, view pharmacy fulfillment status in real time, and track delivery outcomes.\n\n2. Pharmacy App — Allows pharmacists to receive and process prescriptions sent by doctors, manage medication inventory, assign delivery orders, and report revenue metrics.\n\n3. Admin Dashboard — A comprehensive control panel for platform administrators to oversee the entire network: doctor registrations, pharmacy onboarding, prescription flows, delivery tracking, revenue analytics, and system health.\n\nAll three apps are connected to a single shared Firebase project (Firestore + Firebase Auth + Firebase Cloud Messaging), which powers real-time data sync across the entire platform. This Firebase-first approach was chosen deliberately to accelerate development and validate the product in its first operational year.\n\nThe long-term architecture roadmap includes migrating to a custom-built RESTful API designed to handle hundreds of thousands of concurrent users — with Firebase serving as the proven foundation during the early growth phase.",
+      architecture: "Shared Firebase Project — The single source of truth for all three apps:\n  - Firestore: Real-time collections for prescriptions, orders, doctors, pharmacies, and delivery records.\n  - Firebase Auth: Role-based authentication (doctor / pharmacist / admin) with secure session management.\n  - Firebase Cloud Messaging (FCM): Push notifications across all three apps for prescription updates, order assignments, and delivery confirmations.\n\nDoctor App Architecture:\n  - BLoC (Cubit) for prescription submission, patient management, and order tracking states.\n  - Firestore listeners for live status updates on sent prescriptions.\n\nPharmacy App Architecture:\n  - BLoC for incoming prescription queue, inventory management, and delivery assignment states.\n  - Firestore real-time streams to surface new prescriptions the moment a doctor submits them.\n\nAdmin Dashboard Architecture:\n  - Cubits for analytics, doctor/pharmacy management, revenue reporting, and delivery monitoring.\n  - fl_chart for data visualization (order status distributions, revenue trends, delivery performance).\n\nAPI Roadmap:\n  - Year 1: Firebase-backed architecture — rapid iteration, proven reliability.\n  - Year 2+: Migration to a custom RESTful API (Node.js / NestJS or similar) designed for horizontal scale — targeting hundreds of thousands of active users with JWT-based auth, rate limiting, and database sharding.",
+      flow: "1. Doctor Flow:\n   - Doctor logs in via Firebase Auth → opens the Doctor App dashboard.\n   - Creates a prescription for a patient → prescription document written to Firestore.\n   - Assigns the prescription to a linked pharmacy → pharmacy receives a real-time FCM notification.\n   - Tracks the prescription status (Received → Prepared → Out for Delivery → Delivered) in real time.\n\n2. Pharmacy Flow:\n   - Pharmacist logs in → Pharmacy App displays live prescription queue (Firestore stream).\n   - Reviews prescription details, prepares medication, marks order as Ready.\n   - Assigns a delivery agent and tracks delivery progress.\n   - Generates revenue reports and views performance analytics in-app.\n\n3. Admin Flow:\n   - Admin logs into the Dashboard → sees platform-wide KPIs: total prescriptions, active doctors, pharmacies, delivery success rate, revenue.\n   - Manages doctor and pharmacy registrations, approves new onboarding requests.\n   - Views leaderboard rankings by doctor prescription volume and pharmacy fulfillment rate.\n   - Monitors delivery orders with full status tracking and exception handling.\n   - Exports analytics for business review."
     },
     screenshots: [
       { src: "yunova/Screenshot_٢٠٢٦٠٨١٩-١٣١٦١٣.jpg", alt: "Yunova Analytics Dashboard" },
@@ -209,6 +174,42 @@ const projectsData = [
       { src: "yunova/Screenshot_٢٠٢٦٠٨٢٦-١٦٤٩٢٥_Video Player.jpg", alt: "Yunova Stats Overview" },
       { src: "yunova/Screenshot_٢٠٢٦٠٨٢٦-١٦٤٩٤٣_Video Player.jpg", alt: "Yunova Notifications" },
       { src: "yunova/Screenshot_٢٠٢٦٠٨٢٦-١٦٥٠١٠_Video Player.jpg", alt: "Yunova Settings & Profile" }
+    ]
+  },
+
+  // ── SIDE PROJECTS & LEARNING ─────────────────────────────────────────────────
+  {
+    id: "el-amal",
+    title: "El-Amal Medical App",
+    type: "side",
+    category: "medical",
+    categoryLabel: "Healthcare & Booking",
+    client: "El-Amal Medical Center",
+    description: "A comprehensive medical booking & healthcare platform built for doctors and patients. Features over 20 custom app screens including doctor search, ratings, schedule management, and instant booking.",
+    github: "https://github.com/YossefAhmed9/El-Amal-Center",
+    demo: "",
+    tags: ["Flutter", "Dart", "REST API", "State Management", "Medical UI", "Clean Architecture"],
+    featured: false,
+    details: {
+      overview: "Markaz El-Amal (صيدلية الأمل) is a Flutter-based mobile application for a medical center and pharmacy, providing medicine browsing, category-based search, doctor discovery and booking, pharmacist chat, delivery tracking, and user profile management. Built for Android, iOS, Web, Windows, macOS, and Linux.\n\nTech stack: Flutter BLoC (Cubit) for state management, Dio for networking against a custom REST API (markaz-el-amal.onrender.com), GetIt as a service locator for dependency injection, and Firebase Core for backend integration. JWT tokens are decoded client-side via jwt_decoder. UI uses flutter_svg, font_awesome_flutter, and smooth_page_indicator. Arabic (AR) is the default locale.",
+      architecture: "The project is structured into two primary layers:\n\nCore Layer — Centralized shared logic:\n  - API: DioHelper wraps Dio (base URL, Content-Type, Authorization headers), APIConstants holds all endpoint strings.\n  - BLoC: Global Cubits provided at root level — AuthCubit (auth state + navigation), HomeCubit (bottom nav state), OnBoardingCubit (onboarding progress), plus CategoryCubit, BookCubit, ProfileCubit, ChatCubit, PaymentCubit.\n  - Utils: AppConstant (colors + asset paths), Styles (responsive font scaling clamped 80–120% of base size using SizeConfig breakpoints), AppRouter (route generation), DependencyInjection (GetIt registration).\n  - Widgets: Reusable UI components scoped by feature — LoginForm, PasswordFormField, RegisterForm, SearchBar, DoctorCard, DoctorsListView, CategoriesListView.\n\nFeatures Layer — Self-contained modules: authentication_view, register_view, onBoarding_view, home_layout (home_page, category_view, profile_view), chat, payment, and success screens.",
+      flow: "1. App Start: main() calls WidgetsFlutterBinding.ensureInitialized(), DioHelper.init() sets up networking, ServicesLocator.init() registers all GetIt dependencies. MultiBlocProvider injects all Cubits. App launches into the OnBoarding screen.\n\n2. Onboarding: A page-view slides through app benefits — Medicines, Delivery, Pharmacist Chat. User taps 'لنبدأ بإنشاء حساب' (Let's create an account) to proceed.\n\n3. Authentication: LoginForm collects credentials, submitted to the REST API via DioHelper. AuthCubit emits success state and navigates to HomeLayout. Registration via RegisterForm follows the same pattern.\n\n4. Main Navigation (HomeLayout): Controlled by HomeCubit, which maps navBarIndex to one of 4 screens:\n   - Home: Search bar, browsable categories, doctor listings.\n   - Categories: Full category browser for pharmacy products.\n   - Medicine (Pills): Medication list with details.\n   - Profile: User account and settings.\n\n5. Error Handling: API failures are caught via a custom Exception class, parsed into a standardized ErrorModel from the backend JSON response, and surfaced via Cubit error states (LoadingState → ErrorState)."
+    },
+    screenshots: [
+      { src: "markaz elamal/elamal-screenshot (1).jpg", alt: "El-Amal Home & Categories" },
+      { src: "markaz elamal/elamal-screenshot (2).jpg", alt: "Doctor Profiles & Ratings" },
+      { src: "markaz elamal/elamal-screenshot (3).jpg", alt: "Appointment Booking View" },
+      { src: "markaz elamal/elamal-screenshot (4).jpg", alt: "Medical Departments Search" },
+      { src: "markaz elamal/elamal-screenshot (5).jpg", alt: "Doctor Availability Calendar" },
+      { src: "markaz elamal/elamal-screenshot (6).jpg", alt: "Patient Medical Records" },
+      { src: "markaz elamal/elamal-screenshot (7).jpg", alt: "Booking Confirmation & Status" },
+      { src: "markaz elamal/elamal-screenshot (8).jpg", alt: "Patient Reviews & Feedback" },
+      { src: "markaz elamal/elamal-screenshot (9).jpg", alt: "User Profile & Medical Info" },
+      { src: "markaz elamal/elamal-screenshot (10).jpg", alt: "Doctor Search & Filters" },
+      { src: "markaz elamal/elamal-screenshot (11).jpg", alt: "Notifications & Alerts" },
+      { src: "markaz elamal/elamal-screenshot (12).jpg", alt: "Prescription View" },
+      { src: "markaz elamal/elamal-screenshot (13).jpg", alt: "App Settings & Theme" },
+      { src: "markaz elamal/elamal-screenshot (14).jpg", alt: "Onboarding Experience" }
     ]
   },
   {
@@ -270,4 +271,272 @@ const techStack = [
   { name: "Clean Architecture", icon: "🏛️", level: 78, color: "#ff007f", category: "Architecture" },
   { name: "Git & GitHub", icon: "🐙", level: 85, color: "#f0f6fc", category: "Tools" },
   { name: "Figma / UI Design", icon: "🎨", level: 70, color: "#a259ff", category: "Design" },
+];
+
+// ── PACKAGES DATA ─────────────────────────────────────────────────────────────
+// category: "state" | "networking" | "firebase" | "ui" | "storage" | "security" | "media" | "utils"
+const packagesData = [
+  // ── State Management ──────────────────────────────────────────────────────
+  {
+    name: "flutter_bloc",
+    pub: "https://pub.dev/packages/flutter_bloc",
+    category: "state",
+    categoryLabel: "State Management",
+    description: "Widgets for BLoC & Cubit state management. Used for all reactive UI state across every project.",
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Bookly App", "Store App"],
+  },
+  {
+    name: "bloc",
+    pub: "https://pub.dev/packages/bloc",
+    category: "state",
+    categoryLabel: "State Management",
+    description: "Core BLoC library — the underlying state machine powering all Cubit instances.",
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Bookly App", "Store App"],
+  },
+
+  // ── Networking ────────────────────────────────────────────────────────────
+  {
+    name: "dio",
+    pub: "https://pub.dev/packages/dio",
+    category: "networking",
+    categoryLabel: "Networking",
+    description: "Powerful HTTP client with interceptors, request cancellation, form data, and custom adapters.",
+    usedIn: ["El-Amal Medical App", "El-Nagar English Courses", "Daleel Reporter", "Bookly App", "Store App"],
+  },
+  {
+    name: "retrofit",
+    pub: "https://pub.dev/packages/retrofit",
+    category: "networking",
+    categoryLabel: "Networking",
+    description: "Type-safe HTTP client generator built on top of Dio. Used for structured API clients with json_serializable.",
+    usedIn: ["Daleel Reporter"],
+  },
+  {
+    name: "json_serializable",
+    pub: "https://pub.dev/packages/json_serializable",
+    category: "networking",
+    categoryLabel: "Networking",
+    description: "Code generation for JSON serialization/deserialization of Dart model classes.",
+    usedIn: ["Daleel Reporter"],
+  },
+  {
+    name: "freezed",
+    pub: "https://pub.dev/packages/freezed",
+    category: "networking",
+    categoryLabel: "Networking",
+    description: "Code generation for immutable classes — used with json_serializable for sealed state models.",
+    usedIn: ["Bookly App"],
+  },
+
+  // ── Firebase ──────────────────────────────────────────────────────────────
+  {
+    name: "firebase_core",
+    pub: "https://pub.dev/packages/firebase_core",
+    category: "firebase",
+    categoryLabel: "Firebase",
+    description: "Required base package for Firebase initialization across all Firebase-integrated projects.",
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Store App", "Chat App"],
+  },
+  {
+    name: "firebase_auth",
+    pub: "https://pub.dev/packages/firebase_auth",
+    category: "firebase",
+    categoryLabel: "Firebase",
+    description: "Firebase Authentication — login, registration, JWT session management, and Google sign-in.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Store App", "Chat App"],
+  },
+  {
+    name: "cloud_firestore",
+    pub: "https://pub.dev/packages/cloud_firestore",
+    category: "firebase",
+    categoryLabel: "Firebase",
+    description: "Real-time NoSQL database. Used for live data sync, prescription flows, course codes, and quiz data.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Yunova", "Chat App"],
+  },
+  {
+    name: "firebase_messaging",
+    pub: "https://pub.dev/packages/firebase_messaging",
+    category: "firebase",
+    categoryLabel: "Firebase",
+    description: "Firebase Cloud Messaging (FCM) for push notifications across all three Yunova apps and others.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Yunova"],
+  },
+  {
+    name: "firebase_analytics",
+    pub: "https://pub.dev/packages/firebase_analytics",
+    category: "firebase",
+    categoryLabel: "Firebase",
+    description: "Firebase Analytics for tracking user behavior and app events.",
+    usedIn: ["El-Nagar English Courses"],
+  },
+
+  // ── Storage ───────────────────────────────────────────────────────────────
+  {
+    name: "shared_preferences",
+    pub: "https://pub.dev/packages/shared_preferences",
+    category: "storage",
+    categoryLabel: "Storage",
+    description: "Persistent key-value storage for caching tokens, settings, and onboarding flags.",
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter"],
+  },
+  {
+    name: "sqflite",
+    pub: "https://pub.dev/packages/sqflite",
+    category: "storage",
+    categoryLabel: "Storage",
+    description: "SQLite plugin for Flutter. Used for local article caching and video watch-limit tracking.",
+    usedIn: ["Al Amir Academy", "Daleel Reporter"],
+  },
+  {
+    name: "supabase_flutter",
+    pub: "https://pub.dev/packages/supabase_flutter",
+    category: "storage",
+    categoryLabel: "Storage",
+    description: "Supabase client for Flutter. Used for secure PDF storage with expiring signed URLs.",
+    usedIn: ["Al Amir Academy"],
+  },
+
+  // ── Dependency Injection ──────────────────────────────────────────────────
+  {
+    name: "get_it",
+    pub: "https://pub.dev/packages/get_it",
+    category: "utils",
+    categoryLabel: "Dependency Injection",
+    description: "Service locator for dependency injection — registers and resolves all Cubits, repos, and helpers.",
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter"],
+  },
+  {
+    name: "jwt_decoder",
+    pub: "https://pub.dev/packages/jwt_decoder",
+    category: "utils",
+    categoryLabel: "Auth Utilities",
+    description: "Decodes JWT tokens client-side to extract user claims and expiry info.",
+    usedIn: ["El-Amal Medical App"],
+  },
+
+  // ── Security ──────────────────────────────────────────────────────────────
+  {
+    name: "screen_protector",
+    pub: "https://pub.dev/packages/screen_protector",
+    category: "security",
+    categoryLabel: "Security",
+    description: "Prevents screenshots and screen recording on iOS & Android for content protection.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses"],
+  },
+  {
+    name: "device_info_plus",
+    pub: "https://pub.dev/packages/device_info_plus",
+    category: "security",
+    categoryLabel: "Security",
+    description: "Retrieves device identifiers for device-bound login sessions and emulator detection.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses"],
+  },
+
+  // ── Media & UI ────────────────────────────────────────────────────────────
+  {
+    name: "youtube_player_flutter",
+    pub: "https://pub.dev/packages/youtube_player_flutter",
+    category: "media",
+    categoryLabel: "Media",
+    description: "Embedded YouTube player with full playback controls for video lectures.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses"],
+  },
+  {
+    name: "syncfusion_flutter_pdfviewer",
+    pub: "https://pub.dev/packages/syncfusion_flutter_pdfviewer",
+    category: "media",
+    categoryLabel: "Media",
+    description: "Feature-rich PDF viewer supporting signed URL rendering and scroll tracking.",
+    usedIn: ["Al Amir Academy"],
+  },
+  {
+    name: "fl_chart",
+    pub: "https://pub.dev/packages/fl_chart",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Beautiful, animated charts for revenue, quiz performance, and delivery analytics.",
+    usedIn: ["El-Nagar English Courses", "Yunova"],
+  },
+  {
+    name: "flutter_svg",
+    pub: "https://pub.dev/packages/flutter_svg",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Renders SVG assets and icons natively in Flutter.",
+    usedIn: ["El-Amal Medical App", "Al Amir Academy"],
+  },
+  {
+    name: "font_awesome_flutter",
+    pub: "https://pub.dev/packages/font_awesome_flutter",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Font Awesome icon pack for Flutter — thousands of icons as widgets.",
+    usedIn: ["El-Amal Medical App"],
+  },
+  {
+    name: "smooth_page_indicator",
+    pub: "https://pub.dev/packages/smooth_page_indicator",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Animated page indicators for onboarding and carousel screens.",
+    usedIn: ["El-Amal Medical App", "Daleel Reporter"],
+  },
+  {
+    name: "circle_flags",
+    pub: "https://pub.dev/packages/circle_flags",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Circular country flag widgets — used in multi-language news browsing.",
+    usedIn: ["Daleel Reporter"],
+  },
+  {
+    name: "cached_network_image",
+    pub: "https://pub.dev/packages/cached_network_image",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Caches remote images locally for smooth, offline-resilient loading.",
+    usedIn: ["El-Nagar English Courses", "Daleel Reporter"],
+  },
+  {
+    name: "shimmer",
+    pub: "https://pub.dev/packages/shimmer",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Skeleton loading shimmer animations for content placeholders while data loads.",
+    usedIn: ["El-Nagar English Courses", "Daleel Reporter"],
+  },
+
+  // ── Utilities ─────────────────────────────────────────────────────────────
+  {
+    name: "in_app_update",
+    pub: "https://pub.dev/packages/in_app_update",
+    category: "utils",
+    categoryLabel: "Utilities",
+    description: "Triggers Google Play in-app update flows — flexible and immediate update types.",
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses"],
+  },
+  {
+    name: "connectivity_plus",
+    pub: "https://pub.dev/packages/connectivity_plus",
+    category: "utils",
+    categoryLabel: "Utilities",
+    description: "Monitors network connectivity changes. Powers the InternetAwareWrapper overlay.",
+    usedIn: ["El-Nagar English Courses", "Daleel Reporter"],
+  },
+  {
+    name: "flutter_native_splash",
+    pub: "https://pub.dev/packages/flutter_native_splash",
+    category: "utils",
+    categoryLabel: "Utilities",
+    description: "Generates native splash screens for Android & iOS from a single config.",
+    usedIn: ["Daleel Reporter", "El-Nagar English Courses"],
+  },
+  {
+    name: "intl",
+    pub: "https://pub.dev/packages/intl",
+    category: "utils",
+    categoryLabel: "Utilities",
+    description: "Internationalization and localization — date formatting, pluralization, and .arb translation files.",
+    usedIn: ["Daleel Reporter", "El-Nagar English Courses"],
+  },
 ];

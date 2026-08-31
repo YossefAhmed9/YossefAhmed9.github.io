@@ -528,5 +528,140 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProductionProjects();
   renderSideProjects('all');
   renderTechStack();
+  renderPackages('all', '');
+  initPackagesInteractivity();
   observeRevealTargets();
 });
+
+// --------------------------------------------------------------------------
+// 12. PACKAGES SECTION — render + live search + filter
+// --------------------------------------------------------------------------
+const PKG_CATEGORY_COLORS = {
+  state:      { color: '#00f5ff', bg: 'rgba(0,245,255,0.08)',    border: 'rgba(0,245,255,0.25)'  },
+  networking: { color: '#00f5a0', bg: 'rgba(0,245,160,0.08)',    border: 'rgba(0,245,160,0.25)'  },
+  firebase:   { color: '#ffca28', bg: 'rgba(255,202,40,0.08)',   border: 'rgba(255,202,40,0.25)' },
+  storage:    { color: '#3a86ff', bg: 'rgba(58,134,255,0.08)',   border: 'rgba(58,134,255,0.25)' },
+  security:   { color: '#ff007f', bg: 'rgba(255,0,127,0.08)',    border: 'rgba(255,0,127,0.25)'  },
+  media:      { color: '#a259ff', bg: 'rgba(162,89,255,0.08)',   border: 'rgba(162,89,255,0.25)' },
+  ui:         { color: '#ff9f1c', bg: 'rgba(255,159,28,0.08)',   border: 'rgba(255,159,28,0.25)' },
+  utils:      { color: '#94a3b8', bg: 'rgba(148,163,184,0.08)',  border: 'rgba(148,163,184,0.2)' },
+};
+
+function renderPackages(activeFilter, query) {
+  const grid      = document.getElementById('packagesGrid');
+  const emptyEl   = document.getElementById('packagesEmpty');
+  const termEl    = document.getElementById('packagesEmptyTerm');
+  const countEl   = document.getElementById('packagesCount');
+  if (!grid || typeof packagesData === 'undefined') return;
+
+  const q = (query || '').trim().toLowerCase();
+
+  const filtered = packagesData.filter(pkg => {
+    const matchesFilter = activeFilter === 'all' || pkg.category === activeFilter;
+    if (!matchesFilter) return false;
+    if (!q) return true;
+    return (
+      pkg.name.toLowerCase().includes(q) ||
+      pkg.description.toLowerCase().includes(q) ||
+      pkg.categoryLabel.toLowerCase().includes(q) ||
+      pkg.usedIn.some(p => p.toLowerCase().includes(q))
+    );
+  });
+
+  countEl && (countEl.textContent = filtered.length);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    if (emptyEl) { emptyEl.style.display = 'flex'; }
+    if (termEl)  { termEl.textContent = q || activeFilter; }
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  grid.innerHTML = filtered.map(pkg => {
+    const palette = PKG_CATEGORY_COLORS[pkg.category] || PKG_CATEGORY_COLORS.utils;
+    const projectChips = pkg.usedIn.map(p =>
+      `<span class="pkg-project-chip">${p}</span>`
+    ).join('');
+
+    // Highlight matching text in name if query exists
+    let displayName = pkg.name;
+    if (q && pkg.name.toLowerCase().includes(q)) {
+      const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      displayName = pkg.name.replace(regex, '<mark class="pkg-highlight">$1</mark>');
+    }
+
+    return `
+      <div class="pkg-card" style="--pkg-color:${palette.color};--pkg-bg:${palette.bg};--pkg-border:${palette.border};">
+        <div class="pkg-card-top">
+          <div class="pkg-name-row">
+            <code class="pkg-name">${displayName}</code>
+            <a href="${pkg.pub}" target="_blank" rel="noopener noreferrer" class="pkg-pub-link" title="View on pub.dev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              pub.dev
+            </a>
+          </div>
+          <span class="pkg-category-label">${pkg.categoryLabel}</span>
+        </div>
+        <p class="pkg-description">${pkg.description}</p>
+        <div class="pkg-projects">
+          <span class="pkg-projects-label">Used in:</span>
+          <div class="pkg-project-chips">${projectChips}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function initPackagesInteractivity() {
+  const searchInput  = document.getElementById('packagesSearch');
+  const clearBtn     = document.getElementById('packagesSearchClear');
+  const filterTabs   = document.getElementById('packagesFilterTabs');
+
+  let activeFilter = 'all';
+  let searchQuery  = '';
+
+  function refresh() {
+    renderPackages(activeFilter, searchQuery);
+    // Show/hide clear button
+    if (clearBtn) clearBtn.style.opacity = searchQuery ? '1' : '0';
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      refresh();
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.style.opacity = '0';
+    clearBtn.addEventListener('click', () => {
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      refresh();
+    });
+  }
+
+  if (filterTabs) {
+    filterTabs.addEventListener('click', e => {
+      const btn = e.target.closest('.pkg-filter-btn');
+      if (!btn) return;
+      filterTabs.querySelectorAll('.pkg-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-pkg-filter');
+      refresh();
+    });
+  }
+
+  // Initial count
+  const countEl = document.getElementById('packagesCount');
+  if (countEl && typeof packagesData !== 'undefined') {
+    countEl.textContent = packagesData.length;
+  }
+}
+
