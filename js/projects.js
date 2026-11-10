@@ -144,6 +144,56 @@ const projectsData = [
     ]
   },
   {
+    id: "daleel-shop",
+    title: "Daleel E-Shop",
+    type: "production",
+    category: "ecommerce",
+    categoryLabel: "AI E-Commerce Ecosystem",
+    client: "Daleel",
+    description: "A production-grade, enterprise mobile commerce ecosystem powered by a multi-modal AI Shopping Assistant. Features conversational voice dialogue with read-aloud TTS, computer vision image analysis, automated outfit coordination, side-by-side product comparisons, dynamic multi-currency conversion, and 3DS payment integration — built with Clean Architecture, ChangeNotifier controllers, and 114 automated unit & widget tests.",
+    github: "https://github.com/YossefAhmed9/Daleel-e-shop.git",
+    demo: "",
+    tags: [
+      "Flutter 3.41",
+      "Dart 3.7",
+      "Clean Architecture",
+      "ChangeNotifier",
+      "AI Voice Dialogue",
+      "TTS Read-Aloud",
+      "Vision AI",
+      "Multi-Currency",
+      "3DS Payment Gateway",
+      "114 Tests Passing",
+      "Bilingual AR/EN"
+    ],
+    featured: true,
+    details: {
+      overview: "Daleel E-Shop (دليل شوب) is a production-grade, enterprise-ready mobile commerce platform built with Flutter and Dart. Going beyond traditional static catalog apps, Daleel integrates a multi-modal AI Shopping Assistant that enables users to discover, analyze, and purchase products through natural voice dialogue, computer vision image analysis, automated outfit coordination, and synthesized review intelligence.\n\nBuilt with a strict Clean Architecture (Domain-Driven Design) approach, the platform features 114 automated unit and widget tests (100% green), 0 static analyzer issues, full bilingual localization (native Arabic RTL and English LTR), a real-time multi-currency conversion engine, and a complete order management and self-service returns lifecycle.\n\nKey Capabilities:\n• Conversational Voice Search with Read-Aloud TTS: Bidirectional conversational loop using STT and flutter_tts with automated language detection (ar-SA / en-US), markdown/emoji sanitization, and continuous 'Speak Again' dialog flows.\n• Neural Visual Search: Real-time image recognition parsing heterogeneous AI payloads (nested maps, lists, JSON-in-text) to retrieve exact and visually complementary catalog items.\n• AI Stylist & Curated Bundles: Context-aware outfit coordination ('Complete The Look') and workspace bundles ('Home Office Setup') with strict category boundaries to prevent fallback pollution.\n• AI Product Opinion & Review Synthesis: Synthesizes hundreds of customer reviews into a one-sentence Verdict, categorized Pros & Cons, and ideal buyer persona ('Best For').\n• Smart Side-by-Side Comparison: Evaluates multiple products concurrently across price, specifications, pros, and cons, concluding with an algorithmic 'AI Pick'.\n• Enterprise Commerce Reliability: Server-synced cart, dynamic promo codes, tokenized card payments, 3D-Secure (3DS) OTP validation, visual order tracking steppers, and self-service photo-evidence returns.",
+      architecture: "Engineered under Clean Architecture and Domain-Driven Design (DDD) with strict SOLID principles:\n\nDomain Layer (Core Business Rules):\n• Pure Dart entities (Product, Order, ReturnRequest, UserAuth, ChatMessage) completely decoupled from Flutter UI and third-party packages.\n• Abstract repository contracts defining data operations independently of storage or networking mechanisms.\n• Granular business validation, price calculation helpers, and domain use cases.\n\nData Layer:\n• Remote Data Sources executing HTTP calls via DioHelper with automated JWT authentication interceptors, token refresh, dynamic base URLs, and timeout guards.\n• Serialization Models (DTOs) with defensive fromJson deserializers, fallback guards, and toEntity() mappers.\n• Concrete Repository implementations orchestrating local caching strategies, network fallback mechanisms, and exception transformations.\n\nPresentation Layer:\n• Declarative Flutter UI following atomic design and modular ChangeNotifier / ValueNotifier controllers — zero business logic in the UI layer.\n• Reactive view states (Initial, Loading, Loaded, Error) with graceful degradation so auxiliary AI queries execute asynchronously without blocking screen rendering.\n• Hand-crafted custom painter robot avatar (DaleelRobotAvatar) with responsive eye blinks, thruster glows, and waving animations, plus a smart scroll-aware AI FAB.\n\nCore Infrastructure & Engineering Highlights:\n• ErrorFormatter: Intercepts low-level SocketException, DioException, and HTTP status codes to produce localized, user-friendly messages without leaking raw stack traces.\n• Multi-Currency Engine: Real-time dynamic exchange rate controller supporting SAR, EGP, USD, AED, EUR, KWD, and QAR with offline persistence.\n• Headless Platform Channel Mocking: Protected TTS invocations with safe exception handling to run 114 automated unit and widget tests in headless CI runners without MissingPluginException crashes.\n• AiProductExtractor: Adaptive parsing utility extracting products from free-form LLM payloads across diverse data formats.",
+      flow: "1. App Bootstrap & Regional Localization:\n   WidgetsFlutterBinding initializes dependency injection, restores cached session tokens, applies saved language (Arabic RTL or English LTR), and configures base currency (SAR, EGP, USD, etc.).\n\n2. Interactive Onboarding & Authentication:\n   New users are welcomed by the animated Daleel Robot Avatar explaining AI capabilities. Secure JWT authentication supports login, registration with input validation, password reset, and session expiry checks.\n\n3. Multimodal Discovery & AI Studio:\n   - Voice Mode: Shoppers tap the microphone to speak naturally in Arabic or English; Daleel transcribes the query, searches the catalog, and vocalizes the result aloud using synthesized speech with a continuous conversation loop.\n   - Visual Search: Users capture photos via camera or gallery; the Vision AI detects item attributes (category, color, silhouette) and surfaces matching products.\n   - Conversational AI Assistant: Interactive chat interface with quick action cards (Search, Deals, Tracking, Visual Search).\n\n4. Catalog Exploration, Wishlist & Side-by-Side Comparison:\n   Users explore categorized collections and save items with custom tags (To Buy, For Comparison, Gifts). Selecting items opens the Side-by-Side Comparison Tool, displaying specifications, availability, price-to-value ratios, and Daleel's recommended AI Pick.\n\n5. Cart, Dynamic Promos & Savings Discovery:\n   Real-time inventory quantities update on the server; the cart displays automated savings detection ('Daleel found savings') and instantaneous promo coupon code validation.\n\n6. Multi-Method Checkout & 3DS Banking Security:\n   Accordion checkout flow verifies shipping address and payment method (Visa/Mastercard, Mada, Apple Pay, Saved Tokenized Cards, or Cash on Delivery). High-security card transactions launch an in-app WebView for 3D-Secure (3DS) OTP authentication.\n\n7. Lifecycle Tracking & Self-Service Returns:\n   Real-time visual stepper tracks order stages (Placed → Confirmed → Shipped → Delivered) with live push notifications. If needed, customers can cancel pending orders with one tap or initiate photo-evidence return requests directly through the self-service returns portal."
+    },
+    screenshots: [
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٠١٠_Video Player.jpg", alt: "Daleel E-Shop Onboarding & Animated AI Robot Avatar" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٠٣٥_Video Player.jpg", alt: "Secure Login & User Authentication" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٠٤٢_Video Player.jpg", alt: "User Registration & Account Creation" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣١١٦_Video Player.jpg", alt: "Home Feed, Multimodal AI Search & Curated Recommendations" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣١٤٠_Video Player.jpg", alt: "Explore Categories & Department Navigation" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٥٤٣.jpg", alt: "Daleel AI Assistant Conversational Interface" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٦٤٩.jpg", alt: "AI Visual Search & Smart Image Analysis with TTS Voice Output" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٢٣٠_Video Player.jpg", alt: "Wishlist & Saved Items with Smart Filter Chips" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٢٤٦_Video Player.jpg", alt: "Side-by-Side Product Comparison & AI Selection" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٤٣٦.jpg", alt: "Shopping Cart & Real-Time Coupon Validation (Dark Mode)" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٤٥٧.jpg", alt: "Multi-Step Checkout & Payment Methods (Accordion View)" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٣٤١_Video Player.jpg", alt: "Add Credit Card with Real-Time Preview & 3DS Verification" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٥٠٥.jpg", alt: "Payment Status & Order Confirmation" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٥٢٤.jpg", alt: "Order Details & Live Shipment Tracking" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٣٢٤_Video Player.jpg", alt: "Order History & Status Tracking" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٤١٣.jpg", alt: "Real-Time Push Notifications & Order Alerts" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٤٢٢.jpg", alt: "Dynamic Multi-Currency Engine & Exchange Rates" },
+      { src: "daleel e-shop/Screenshot_٢٠٢٦١١١٠-٢٣٣٣١٤_Video Player.jpg", alt: "User Profile & Account Management Dashboard" }
+    ]
+  },
+  {
     id: "yunova",
     title: "Yunova",
     type: "production",
@@ -301,7 +351,7 @@ const packagesData = [
     category: "networking",
     categoryLabel: "Networking",
     description: "Powerful HTTP client with interceptors, request cancellation, form data, and custom adapters.",
-    usedIn: ["El-Amal Medical App", "El-Nagar English Courses", "Daleel Reporter", "Bookly App", "Store App"],
+    usedIn: ["El-Amal Medical App", "El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop", "Bookly App", "Store App"],
   },
   {
     name: "retrofit",
@@ -377,7 +427,7 @@ const packagesData = [
     category: "storage",
     categoryLabel: "Storage",
     description: "Persistent key-value storage for caching tokens, settings, and onboarding flags.",
-    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter"],
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop"],
   },
   {
     name: "sqflite",
@@ -495,7 +545,7 @@ const packagesData = [
     category: "ui",
     categoryLabel: "UI",
     description: "Caches remote images locally for smooth, offline-resilient loading.",
-    usedIn: ["El-Nagar English Courses", "Daleel Reporter"],
+    usedIn: ["El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop"],
   },
   {
     name: "shimmer",
@@ -503,7 +553,41 @@ const packagesData = [
     category: "ui",
     categoryLabel: "UI",
     description: "Skeleton loading shimmer animations for content placeholders while data loads.",
-    usedIn: ["El-Nagar English Courses", "Daleel Reporter"],
+    usedIn: ["El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop"],
+  },
+
+  // ── AI & Speech Synthesis ──────────────────────────────────────────────────
+  {
+    name: "flutter_tts",
+    pub: "https://pub.dev/packages/flutter_tts",
+    category: "media",
+    categoryLabel: "Media & AI",
+    description: "Text-to-speech synthesis plugin for Flutter. Powers Daleel E-Shop's vocal response engine with automated Arabic & English language detection and sanitization.",
+    usedIn: ["Daleel E-Shop"],
+  },
+  {
+    name: "speech_to_text",
+    pub: "https://pub.dev/packages/speech_to_text",
+    category: "media",
+    categoryLabel: "Media & AI",
+    description: "Speech recognition library for Flutter. Powers hands-free natural language voice search and conversational shopping dialogue.",
+    usedIn: ["Daleel E-Shop"],
+  },
+  {
+    name: "image_picker",
+    pub: "https://pub.dev/packages/image_picker",
+    category: "media",
+    categoryLabel: "Media",
+    description: "Plugin for capturing camera photos and selecting gallery images for AI-powered Visual Search.",
+    usedIn: ["Daleel E-Shop"],
+  },
+  {
+    name: "webview_flutter",
+    pub: "https://pub.dev/packages/webview_flutter",
+    category: "utils",
+    categoryLabel: "Web & Security",
+    description: "Embeds web views into Flutter. Handles 3D-Secure (3DS) banking verification redirects and OTP callback intercepts during checkout.",
+    usedIn: ["Daleel E-Shop"],
   },
 
   // ── Utilities ─────────────────────────────────────────────────────────────
@@ -537,6 +621,6 @@ const packagesData = [
     category: "utils",
     categoryLabel: "Utilities",
     description: "Internationalization and localization — date formatting, pluralization, and .arb translation files.",
-    usedIn: ["Daleel Reporter", "El-Nagar English Courses"],
+    usedIn: ["Daleel Reporter", "Daleel E-Shop", "El-Nagar English Courses"],
   },
 ];
