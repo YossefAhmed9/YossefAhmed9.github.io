@@ -181,6 +181,29 @@ a {
   width: 100%;
 }
 
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
 /* --------------------------------------------------------------------------
    4. HERO SECTION
    -------------------------------------------------------------------------- */
@@ -322,6 +345,14 @@ a {
   width: 18px;
   height: 18px;
   fill: var(--accent-cyan);
+}
+
+.contact-link {
+  transition: var(--transition-fast);
+}
+
+.contact-link:hover {
+  color: var(--accent-cyan);
 }
 
 /* Action Buttons */
@@ -614,6 +645,37 @@ a {
 
 .side-projects-grid .project-description {
   font-size: 0.95rem;
+}
+
+.side-projects-grid--single {
+  grid-template-columns: 1fr !important;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.side-projects-grid--single .project-card,
+.side-projects-grid--single .project-card:nth-child(even) {
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  padding: 36px;
+}
+
+.side-projects-grid--single .project-mockup-wrapper {
+  max-width: 280px;
+}
+
+.private-repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 50px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
 }
 
 .section-header {
@@ -1646,8 +1708,35 @@ footer {
 }
 
 @media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
   .nav-links {
-    display: none; /* Can be expanded to mobile drawer */
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    background: rgba(12, 13, 24, 0.96);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .side-projects-grid--single .project-card,
+  .side-projects-grid--single .project-card:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px 18px;
   }
 
   .hero-title {
@@ -1716,14 +1805,14 @@ footer {
   line-height: 1;
 }
 
-.stat-value {
+.project-stats-row .stat-value {
   font-size: 1rem;
   font-weight: 700;
   color: var(--accent-green);
   letter-spacing: 0.02em;
 }
 
-.stat-label {
+.project-stats-row .stat-label {
   font-size: 0.72rem;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -2128,5 +2217,19 @@ footer {
 
   .hero-stats {
     grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

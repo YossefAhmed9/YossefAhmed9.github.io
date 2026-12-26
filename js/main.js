@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // 1. PROJECT CARD BUILDER (shared utility)
   // --------------------------------------------------------------------------
-  function buildProjectCard(project, isProduction = false) {
+  function buildProjectCard(project, isProduction = false, cardIndex = 0) {
     if (projectSlideIndices[project.id] === undefined) {
       projectSlideIndices[project.id] = 0;
     }
@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentIndex = projectSlideIndices[project.id];
     const initialScreenshot = project.screenshots[currentIndex] || project.screenshots[0];
     const hasMultipleScreenshots = project.screenshots.length > 1;
+    const isLcpCandidate = isProduction && cardIndex === 0;
+    const imgLoadAttrs = isLcpCandidate ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
 
     const productionBadge = isProduction
       ? `<div class="prod-badge">
@@ -52,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? project.version === 'redesign'
         ? `<div class="version-pill version-pill--redesign">
              <span class="version-pill-dot"></span>
-             Redesigned Version
+             Rebrand &amp; Redesign
            </div>`
         : `<div class="version-pill version-pill--original">
              <span class="version-pill-dot"></span>
@@ -72,12 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="phone-notch"></div>
 
           <!-- Screen Viewport -->
-          <div class="phone-screen" onclick="openLightbox('${project.id}', ${currentIndex})">
+          <div class="phone-screen" onclick="openLightbox('${project.id}')">
             <img
               id="phone-img-${project.id}"
               src="${initialScreenshot.src}"
               alt="${initialScreenshot.alt}"
               class="phone-screen-img"
+              ${imgLoadAttrs}
             />
           </div>
 
@@ -86,8 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <!-- Carousel Nav Controls -->
           ${hasMultipleScreenshots ? `
-            <button class="phone-nav-btn prev" onclick="navigatePhoneSlide('${project.id}', -1, event)">‹</button>
-            <button class="phone-nav-btn next" onclick="navigatePhoneSlide('${project.id}', 1, event)">›</button>
+            <button type="button" class="phone-nav-btn prev" aria-label="Previous screenshot" onclick="navigatePhoneSlide('${project.id}', -1, event)">‹</button>
+            <button type="button" class="phone-nav-btn next" aria-label="Next screenshot" onclick="navigatePhoneSlide('${project.id}', 1, event)">›</button>
+            <div class="screen-counter-badge" id="phone-counter-${project.id}">${currentIndex + 1} / ${project.screenshots.length}</div>
           ` : ''}
         </div>
       </div>
@@ -97,6 +101,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const hasDetails = project.details &&
       (project.details.overview || project.details.architecture || project.details.flow);
+
+    const repoActionHTML = project.github
+      ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+           <svg viewBox="0 0 24 24" fill="currentColor">
+             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+           </svg>
+           Source Code
+         </a>`
+      : isProduction
+        ? `<span class="private-repo-badge" title="Client proprietary source code">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+             </svg>
+             Private Client Repo
+           </span>`
+        : '';
 
     return `
       <article class="project-card ${isProduction ? 'project-card--production' : 'project-card--side'}" data-category="${project.category}">
@@ -111,19 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
             ${tagsHTML}
           </div>
           <div class="project-actions">
-            ${project.github ? `
-              <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                </svg>
-                Source Code
-              </a>
-            ` : ''}
-            <button onclick="openLightbox('${project.id}', 0)" class="btn btn-outline btn-sm">
+            ${repoActionHTML}
+            <button type="button" onclick="openLightbox('${project.id}', 0)" class="btn btn-outline btn-sm">
               View All Screens (${project.screenshots.length})
             </button>
             ${hasDetails ? `
-              <button onclick="openProjectDrawer('${project.id}')" class="btn btn-deep-dive btn-sm">
+              <button type="button" onclick="openProjectDrawer('${project.id}')" class="btn btn-deep-dive btn-sm">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
                   <path d="M12 2L2 7l10 5 10-5-10-5z"/>
                   <path d="M2 17l10 5 10-5"/>
@@ -144,12 +158,39 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderProductionProjects() {
     if (!productionContainer) return;
     const production = projectsData.filter(p => p.type === 'production');
-    productionContainer.innerHTML = production.map(p => buildProjectCard(p, true)).join('');
+    productionContainer.innerHTML = production.map((p, idx) => buildProjectCard(p, true, idx)).join('');
   }
 
   // --------------------------------------------------------------------------
-  // 3. RENDER SIDE PROJECTS (with filter support)
+  // 3. RENDER SIDE PROJECTS (with dynamic filter support)
   // --------------------------------------------------------------------------
+  const CATEGORY_LABELS = {
+    medical: 'Medical',
+    api: 'API & BLoC',
+    ecommerce: 'E-Commerce',
+    realtime: 'Real-Time',
+    elearning: 'E-Learning',
+    news: 'News & Media',
+  };
+
+  function setupSideFilterTabs() {
+    if (!filterTabsContainer) return;
+    const sideProjects = projectsData.filter(p => p.type === 'side');
+    const categories = [...new Set(sideProjects.map(p => p.category))];
+
+    if (sideProjects.length <= 1 || categories.length <= 1) {
+      filterTabsContainer.hidden = true;
+      filterTabsContainer.innerHTML = '';
+      return;
+    }
+
+    filterTabsContainer.hidden = false;
+    filterTabsContainer.innerHTML = [
+      `<button type="button" class="filter-btn active" data-filter="all">All</button>`,
+      ...categories.map(cat => `<button type="button" class="filter-btn" data-filter="${cat}">${CATEGORY_LABELS[cat] || cat}</button>`)
+    ].join('');
+  }
+
   function renderSideProjects(filter = 'all') {
     if (!sideContainer) return;
 
@@ -157,6 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const filtered = filter === 'all'
       ? sideProjects
       : sideProjects.filter(p => p.category === filter);
+
+    sideContainer.classList.toggle('side-projects-grid--single', filtered.length === 1);
 
     if (filtered.length === 0) {
       sideContainer.innerHTML = `
@@ -167,7 +210,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    sideContainer.innerHTML = filtered.map(p => buildProjectCard(p, false)).join('');
+    sideContainer.innerHTML = filtered.map((p, idx) => buildProjectCard(p, false, idx)).join('');
+    observeRevealTargets();
   }
 
   // --------------------------------------------------------------------------
@@ -246,19 +290,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (counterElement) {
-      counterElement.textContent = `Screen ${currentIndex + 1} of ${project.screenshots.length}`;
+      counterElement.textContent = `${currentIndex + 1} / ${project.screenshots.length}`;
     }
+
+    // Preload adjacent slides for smoother carousel navigation
+    const nextIdx = (currentIndex + 1) % project.screenshots.length;
+    const prevIdx = (currentIndex - 1 + project.screenshots.length) % project.screenshots.length;
+    [nextIdx, prevIdx].forEach(idx => {
+      const preloader = new Image();
+      preloader.src = project.screenshots[idx].src;
+    });
   };
 
   // --------------------------------------------------------------------------
   // 7. LIGHTBOX MODAL SHOWCASE
   // --------------------------------------------------------------------------
-  window.openLightbox = function(projectId, photoIndex = 0) {
+  window.openLightbox = function(projectId, photoIndex) {
     const project = projectsData.find(p => p.id === projectId);
     if (!project) return;
 
     currentActiveProject = project;
-    currentActivePhotoIndex = photoIndex;
+    currentActivePhotoIndex = typeof photoIndex === 'number'
+      ? photoIndex
+      : (projectSlideIndices[projectId] || 0);
 
     updateLightboxView();
 
@@ -273,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxImg.src = screenshot.src;
     lightboxImg.alt = screenshot.alt;
     lightboxTitle.textContent = currentActiveProject.title;
-    lightboxCaption.textContent = screenshot.alt;
+    lightboxCaption.textContent = `${screenshot.alt} (${currentActivePhotoIndex + 1} / ${currentActiveProject.screenshots.length})`;
 
     // Build Thumbnails — inject group separators when label changes (e.g. New → Old)
     let lastLabel = null;
@@ -285,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return separator + `
         <div class="thumb-item ${idx === currentActivePhotoIndex ? 'active' : ''}" onclick="switchLightboxThumb(${idx})">
-          <img src="${s.src}" alt="${s.alt}">
+          <img src="${s.src}" alt="${s.alt}" loading="lazy" decoding="async">
           ${s.label ? `<span class="thumb-label thumb-label--${s.label.toLowerCase()}">${s.label}</span>` : ''}
         </div>`;
     }).join('');
@@ -328,12 +382,43 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowRight' && lightboxNext) lightboxNext.click();
   });
 
-  // Close when clicking modal backdrop
+  // Close when clicking modal backdrop & add touch swipe support
   if (lightboxModal) {
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal || e.target.classList.contains('lightbox-body')) {
         closeLightbox();
       }
+    });
+
+    let touchStartX = 0;
+    lightboxModal.addEventListener('touchstart', (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStartX = e.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+    lightboxModal.addEventListener('touchend', (e) => {
+      if (!lightboxModal.classList.contains('active') || !e.changedTouches || !e.changedTouches[0]) return;
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 45) {
+        if (deltaX < 0 && lightboxNext) lightboxNext.click();
+        if (deltaX > 0 && lightboxPrev) lightboxPrev.click();
+      }
+    }, { passive: true });
+  }
+
+  // Mobile navigation toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
@@ -346,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       navbar.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 
   // --------------------------------------------------------------------------
   // 9. SCROLL-REVEAL ANIMATIONS (Intersection Observer)
@@ -358,36 +443,42 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08 });
 
   // Observe sections after render
   function observeRevealTargets() {
     document.querySelectorAll('.project-card, .skill-card, .section-header').forEach(el => {
+      if (el.classList.contains('revealed')) return;
       el.classList.add('reveal-on-scroll');
       revealObserver.observe(el);
     });
   }
 
   // --------------------------------------------------------------------------
-  // 10. PARTICLE CANVAS ANIMATION
+  // 10. PARTICLE CANVAS ANIMATION (respects reduced motion + pauses hidden tab)
   // --------------------------------------------------------------------------
   const canvas = document.getElementById('particles');
-  if (canvas) {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
+    let rafId = null;
+    let resizeTimer = null;
 
-    let particles = [];
-    const particleCount = Math.min(Math.floor(width / 15), 80);
+    const particles = [];
+    const particleCount = width < 768 ? 28 : Math.min(Math.floor(width / 18), 65);
+    const maxDist = 110;
+    const maxDistSq = maxDist * maxDist;
 
     class Particle {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
         this.size = Math.random() * 2 + 1;
-        this.speedX = (Math.random() - 0.5) * 0.8;
-        this.speedY = (Math.random() - 0.5) * 0.8;
-        this.opacity = Math.random() * 0.5 + 0.2;
+        this.speedX = (Math.random() - 0.5) * 0.7;
+        this.speedY = (Math.random() - 0.5) * 0.7;
+        this.opacity = Math.random() * 0.45 + 0.2;
       }
 
       update() {
@@ -413,20 +504,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function animateParticles() {
       ctx.clearRect(0, 0, width, height);
 
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
 
-      // Connect near particles
+      // Connect near particles (check squared distance before sqrt)
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < 110) {
-            ctx.strokeStyle = `rgba(0, 245, 255, ${0.15 * (1 - dist / 110)})`;
+          if (distSq < maxDistSq) {
+            const dist = Math.sqrt(distSq);
+            ctx.strokeStyle = `rgba(0, 245, 255, ${0.14 * (1 - dist / maxDist)})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -436,15 +528,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      requestAnimationFrame(animateParticles);
+      rafId = requestAnimationFrame(animateParticles);
     }
 
-    animateParticles();
+    function startAnimation() {
+      if (rafId === null) rafId = requestAnimationFrame(animateParticles);
+    }
+
+    function stopAnimation() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    startAnimation();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    });
 
     window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }, 150);
+    }, { passive: true });
   }
 
   // --------------------------------------------------------------------------
@@ -526,6 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // INIT — render everything
   // --------------------------------------------------------------------------
   renderProductionProjects();
+  setupSideFilterTabs();
   renderSideProjects('all');
   renderTechStack();
   renderPackages('all', '');

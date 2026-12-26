@@ -14,13 +14,13 @@ const projectsData = [
     categoryLabel: "E-Learning Platform",
     client: "Al-Azhar University Students",
     version: "redesign",
-    description: "A full redesign of the Al Amir Academy app — rebuilt from the ground up with a modern UI, improved UX flows, and a refined visual language. Features secure video lectures, quiz tracking, Firebase Auth, Firestore, and BLoC architecture.",
-    github: "https://github.com/YossefAhmed9/Todo-App.git",
+    description: "A full rebranding and redesign of the Al Amir Academy app — rebuilt with a modern UI, improved UX flows, and a refined visual language across 110+ Dart files. Built with Clean Architecture, BLoC/Cubit, Firebase (Auth, Firestore, FCM, App Check / Play Integrity), Supabase 15-min signed URLs, anti-emulator & screenshot protection, and paired with a companion 60-file Admin Dashboard.",
+    github: "",
     demo: "",
     tags: ["Flutter", "Firebase Auth", "Firestore", "BLoC Pattern", "E-Learning", "Secure Video"],
     featured: true,
     details: {
-      overview: "Al Amir Academy is a comprehensive educational Flutter application for students, providing access to courses, secure PDFs, educational videos (free and paid), and a gamified quiz system called Fawazeer. The project follows Clean Architecture principles and is fully modularized by features.\n\nKey packages include flutter_bloc (Cubits), get_it for dependency injection, Firebase Auth/Firestore for backend, Supabase for secure file storage, sqflite for local video limits, and specialized packages like syncfusion_flutter_pdfviewer, youtube_player_flutter, and screen_protector for content security.\n\nSecurity is a first-class concern: screenshots and screen recording are globally disabled, an emulator block prevents running on non-physical devices, and all PDF signed URLs expire after 15 minutes.",
+      overview: "Al Amir Academy is a comprehensive educational Flutter application for students (110+ Dart files, paired with a companion 60-file Admin Dashboard), providing access to courses, secure PDFs, educational videos (free and paid), and a gamified quiz system called Fawazeer. The project follows Clean Architecture principles and is fully modularized by features.\n\nKey packages include flutter_bloc (Cubits), get_it for dependency injection, Firebase Auth/Firestore/FCM/App Check (Google Play Integrity) for backend & anti-abuse verification, Supabase for secure file storage, sqflite for local video limits, and specialized packages like syncfusion_flutter_pdfviewer, youtube_player_flutter, and screen_protector for content security.\n\nSecurity is a first-class concern: screenshots and screen recording are globally disabled, an emulator block prevents running on non-physical devices, and all PDF signed URLs expire after 15 minutes.",
       architecture: "The project is split into three layers following Clean Architecture:\n\nCore Layer — Cross-cutting concerns: centralized DI via get_it (service_locator.dart), DioHelper and CacheHelper for networking, NotificationService (FCM), DatabaseService (SQLite), shared themes/text styles/constants, and a global InternetAwareWrapper widget.\n\nData Layer — Global data sources: LocalDataSource (SharedPreferences + SQLite) and RemoteDataSource (Firebase + Supabase). Global models like VideoModel live here.\n\nFeature Layer — Each feature is self-contained with its own domain (repository interfaces + entities), data (concrete repos + models), and presentation (Cubits + screens). Features include: authentication, courses, user profile, fawazeer, and securePDF.",
       flow: "1. App Start: WidgetsFlutterBinding initializes, then Firebase and Supabase are set up. initServiceLocator() registers all DI, NotificationService starts FCM, and MultiBlocProvider injects all Cubits.\n\n2. Splash Screen: Checks for mandatory in-app updates and existing user session.\n\n3. Onboarding: Shown once to first-time users.\n\n4. Registration: Students pick between University or Primary/Preparatory, data saved to Firebase Auth and Firestore.\n\n5. Home Dashboard:\n   - Menu: Quick access to free videos, quizzes, and Fawazeer.\n   - Subscriptions: Shows activated courses, activation code entry (6-digit standard / 9-digit intensive). Codes are validated and removed from Firestore in a single transaction to prevent reuse.\n   - Question Bank: Course-specific assessment quizzes.\n\n6. Fawazeer (Gamified Quizzes): Three levels (Easy → Normal → Hard). User must pass 9/10 to advance. Completing Hard unlocks an animated prize Spin Wheel. Attempts are tracked per-user per-week in Firestore to prevent abuse.\n\n7. Secure PDF: PDFs fetched from Supabase with signed URLs, cached locally with hash verification to prevent tampering."
     },
@@ -47,8 +47,8 @@ const projectsData = [
     categoryLabel: "E-Learning Platform",
     client: "Al-Azhar University Students",
     version: "original",
-    description: "The original version of Al Amir Academy — the first release built for Al-Azhar university students. Laid the foundation with core features: secure video access, Firebase Auth, Firestore, and BLoC state management.",
-    github: "https://github.com/YossefAhmed9/Todo-App.git",
+    description: "The original release of Al Amir Academy (pre-rebrand) — the first version built for Al-Azhar University students. Laid the foundation with core features: secure video access, Firebase Auth, Firestore, and BLoC state management.",
+    github: "",
     demo: "",
     tags: ["Flutter", "Firebase Auth", "Firestore", "BLoC Pattern", "E-Learning", "Secure Video"],
     featured: true,
@@ -77,7 +77,7 @@ const projectsData = [
     category: "elearning",
     categoryLabel: "E-Learning Platform",
     client: "Mr. Mohamed El-Nagar",
-    description: "A dedicated e-learning mobile application for Mr. Mohamed El-Nagar's English language courses. Provides students with structured video lessons, reviews, and onboarding — built with Flutter, Firebase Auth, Firestore, and BLoC for seamless learning experiences.",
+    description: "A production EdTech mobile platform for Mr. Mohamed El-Nagar's English courses across 115+ Dart files and 30+ screens. Powered by 40+ REST API endpoints via Dio with JWT device-bound auth, Firebase (Auth, Firestore, FCM, Analytics), fl_chart student progress visualizations, OTP verification (Pinput), and screen protection.",
     github: "",
     demo: "",
     tags: ["Flutter", "Firebase Auth", "Firestore", "BLoC Pattern", "E-Learning", "Video Lectures"],
@@ -151,7 +151,7 @@ const projectsData = [
     categoryLabel: "AI E-Commerce Ecosystem",
     client: "Daleel",
     description: "A production-grade, enterprise mobile commerce ecosystem powered by a multi-modal AI Shopping Assistant. Features conversational voice dialogue with read-aloud TTS, computer vision image analysis, automated outfit coordination, side-by-side product comparisons, dynamic multi-currency conversion, and 3DS payment integration — built with Clean Architecture, ChangeNotifier controllers, and 114 automated unit & widget tests.",
-    github: "https://github.com/YossefAhmed9/Daleel-e-shop.git",
+    github: "",
     demo: "",
     tags: [
       "Flutter 3.41",
@@ -261,66 +261,19 @@ const projectsData = [
       { src: "markaz elamal/elamal-screenshot (13).jpg", alt: "App Settings & Theme" },
       { src: "markaz elamal/elamal-screenshot (14).jpg", alt: "Onboarding Experience" }
     ]
-  },
-  {
-    id: "bookly",
-    title: "Bookly App",
-    type: "side",
-    category: "api",
-    categoryLabel: "Books & Reader",
-    description: "An elegant book discovery and reading application built using MVVM pattern. Integrated RESTful Google Books APIs with Dio HTTP client and Flutter BLoC for efficient reactive state management.",
-    github: "https://github.com/YossefAhmed9/bookly.git",
-    demo: "",
-    tags: ["Flutter", "MVVM Pattern", "Flutter BLoC", "RESTful API", "Dio", "Freezed / JSON"],
-    featured: false,
-    screenshots: [
-      { src: "bookly/img (1).jpg", alt: "Bookly Home & Bestsellers" },
-      { src: "bookly/img (2).jpg", alt: "Book Details & Preview" },
-      { src: "bookly/img (3).jpg", alt: "Search & Genre Filtering" }
-    ]
-  },
-  {
-    id: "store-app",
-    title: "Store App",
-    type: "side",
-    category: "ecommerce",
-    categoryLabel: "E-Commerce Shopping",
-    description: "A feature-packed mobile e-commerce application with product catalogs, shopping cart state management, checkout workflow, Dio API integration, and user authorization via Firebase.",
-    github: "https://github.com/YossefAhmed9/Mentor-Academy-training_store-app.git",
-    demo: "",
-    tags: ["Flutter", "E-Commerce", "Firebase Auth", "Dio", "BLoC", "Cart Management"],
-    featured: false,
-    screenshots: [
-      { src: "store-screenshot.png", alt: "Store App Products Showcase" }
-    ]
-  },
-  {
-    id: "chat-app",
-    title: "Chat App",
-    type: "side",
-    category: "realtime",
-    categoryLabel: "Real-Time Messaging",
-    description: "A real-time instant messaging application powered by Firebase Auth and Cloud Firestore. Supports instant messaging, live chat rooms, user presence, and smooth responsive animations.",
-    github: "https://github.com/YossefAhmed9/Chat-app.git",
-    demo: "",
-    tags: ["Flutter", "Firebase Firestore", "Firebase Auth", "Real-Time Chat", "Cloud Sync"],
-    featured: false,
-    screenshots: [
-      { src: "chat-screenshot.png", alt: "Chat App Real-Time Messaging View" }
-    ]
   }
 ];
 
 // ── TECH STACK DATA ────────────────────────────────────────────────────────────
 const techStack = [
-  { name: "Flutter", icon: "🐦", level: 90, color: "#54c5f8", category: "Core" },
-  { name: "Dart", icon: "🎯", level: 88, color: "#0175c2", category: "Core" },
-  { name: "Firebase", icon: "🔥", level: 82, color: "#ffca28", category: "Backend" },
-  { name: "BLoC / Cubit", icon: "⚡", level: 85, color: "#00f5ff", category: "State Mgmt" },
-  { name: "REST API / Dio", icon: "🌐", level: 80, color: "#00f5a0", category: "Networking" },
-  { name: "Clean Architecture", icon: "🏛️", level: 78, color: "#ff007f", category: "Architecture" },
-  { name: "Git & GitHub", icon: "🐙", level: 85, color: "#f0f6fc", category: "Tools" },
-  { name: "Figma / UI Design", icon: "🎨", level: 70, color: "#a259ff", category: "Design" },
+  { name: "Flutter", icon: "🐦", level: 92, color: "#54c5f8", category: "Core" },
+  { name: "Dart", icon: "🎯", level: 90, color: "#0175c2", category: "Core" },
+  { name: "BLoC / Cubit", icon: "⚡", level: 88, color: "#00f5ff", category: "State Mgmt" },
+  { name: "Clean Architecture", icon: "🏛️", level: 85, color: "#ff007f", category: "Architecture" },
+  { name: "REST API / Dio", icon: "🌐", level: 88, color: "#00f5a0", category: "Networking" },
+  { name: "Firebase & Supabase", icon: "🔥", level: 85, color: "#ffca28", category: "Backend" },
+  { name: "Unit & Widget Testing", icon: "🧪", level: 78, color: "#a259ff", category: "Quality" },
+  { name: "Git, CI/CD & Play Store", icon: "🚀", level: 85, color: "#f0f6fc", category: "Delivery" },
 ];
 
 // ── PACKAGES DATA ─────────────────────────────────────────────────────────────
@@ -333,7 +286,7 @@ const packagesData = [
     category: "state",
     categoryLabel: "State Management",
     description: "Widgets for BLoC & Cubit state management. Used for all reactive UI state across every project.",
-    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Bookly App", "Store App"],
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova"],
   },
   {
     name: "bloc",
@@ -341,7 +294,7 @@ const packagesData = [
     category: "state",
     categoryLabel: "State Management",
     description: "Core BLoC library — the underlying state machine powering all Cubit instances.",
-    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Bookly App", "Store App"],
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova"],
   },
 
   // ── Networking ────────────────────────────────────────────────────────────
@@ -351,7 +304,7 @@ const packagesData = [
     category: "networking",
     categoryLabel: "Networking",
     description: "Powerful HTTP client with interceptors, request cancellation, form data, and custom adapters.",
-    usedIn: ["El-Amal Medical App", "El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop", "Bookly App", "Store App"],
+    usedIn: ["El-Amal Medical App", "El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop"],
   },
   {
     name: "retrofit",
@@ -369,14 +322,6 @@ const packagesData = [
     description: "Code generation for JSON serialization/deserialization of Dart model classes.",
     usedIn: ["Daleel Reporter"],
   },
-  {
-    name: "freezed",
-    pub: "https://pub.dev/packages/freezed",
-    category: "networking",
-    categoryLabel: "Networking",
-    description: "Code generation for immutable classes — used with json_serializable for sealed state models.",
-    usedIn: ["Bookly App"],
-  },
 
   // ── Firebase ──────────────────────────────────────────────────────────────
   {
@@ -385,7 +330,7 @@ const packagesData = [
     category: "firebase",
     categoryLabel: "Firebase",
     description: "Required base package for Firebase initialization across all Firebase-integrated projects.",
-    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Store App", "Chat App"],
+    usedIn: ["El-Amal Medical App", "Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova"],
   },
   {
     name: "firebase_auth",
@@ -393,7 +338,7 @@ const packagesData = [
     category: "firebase",
     categoryLabel: "Firebase",
     description: "Firebase Authentication — login, registration, JWT session management, and Google sign-in.",
-    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova", "Store App", "Chat App"],
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Daleel Reporter", "Yunova"],
   },
   {
     name: "cloud_firestore",
@@ -401,7 +346,7 @@ const packagesData = [
     category: "firebase",
     categoryLabel: "Firebase",
     description: "Real-time NoSQL database. Used for live data sync, prescription flows, course codes, and quiz data.",
-    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Yunova", "Chat App"],
+    usedIn: ["Al Amir Academy", "El-Nagar English Courses", "Yunova"],
   },
   {
     name: "firebase_messaging",
@@ -445,6 +390,14 @@ const packagesData = [
     description: "Supabase client for Flutter. Used for secure PDF storage with expiring signed URLs.",
     usedIn: ["Al Amir Academy"],
   },
+  {
+    name: "path_provider",
+    pub: "https://pub.dev/packages/path_provider",
+    category: "storage",
+    categoryLabel: "Storage",
+    description: "Cross-platform filesystem path resolution for local secure PDF caching and offline media assets.",
+    usedIn: ["Al Amir Academy", "Daleel E-Shop"],
+  },
 
   // ── Dependency Injection ──────────────────────────────────────────────────
   {
@@ -480,6 +433,14 @@ const packagesData = [
     categoryLabel: "Security",
     description: "Retrieves device identifiers for device-bound login sessions and emulator detection.",
     usedIn: ["Al Amir Academy", "El-Nagar English Courses"],
+  },
+  {
+    name: "firebase_app_check",
+    pub: "https://pub.dev/packages/firebase_app_check",
+    category: "security",
+    categoryLabel: "Security",
+    description: "Google Play Integrity and anti-abuse attestation protecting backend resources from tampered clients.",
+    usedIn: ["Al Amir Academy"],
   },
 
   // ── Media & UI ────────────────────────────────────────────────────────────
@@ -555,6 +516,22 @@ const packagesData = [
     description: "Skeleton loading shimmer animations for content placeholders while data loads.",
     usedIn: ["El-Nagar English Courses", "Daleel Reporter", "Daleel E-Shop"],
   },
+  {
+    name: "pinput",
+    pub: "https://pub.dev/packages/pinput",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Customizable OTP and verification code input widget with smooth focus and validation states.",
+    usedIn: ["El-Nagar English Courses"],
+  },
+  {
+    name: "flutter_screenutil",
+    pub: "https://pub.dev/packages/flutter_screenutil",
+    category: "ui",
+    categoryLabel: "UI",
+    description: "Responsive screen size and font scaling adapter ensuring consistent layouts across devices.",
+    usedIn: ["El-Nagar English Courses"],
+  },
 
   // ── AI & Speech Synthesis ──────────────────────────────────────────────────
   {
@@ -622,5 +599,13 @@ const packagesData = [
     categoryLabel: "Utilities",
     description: "Internationalization and localization — date formatting, pluralization, and .arb translation files.",
     usedIn: ["Daleel Reporter", "Daleel E-Shop", "El-Nagar English Courses"],
+  },
+  {
+    name: "url_launcher",
+    pub: "https://pub.dev/packages/url_launcher",
+    category: "utils",
+    categoryLabel: "Utilities",
+    description: "Opens external links, support channels, and store actions reliably across Android and iOS.",
+    usedIn: ["El-Nagar English Courses", "Daleel E-Shop"],
   },
 ];
